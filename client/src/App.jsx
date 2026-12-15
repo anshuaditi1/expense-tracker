@@ -63,7 +63,18 @@ export default function App() {
         ))}
       </div>
 
-      <header className="navbar"></header>
+      <header className="navbar">
+        <h1><span className="logo">💸</span> Expense Tracker <span className="sub">INR</span></h1>
+        <nav className="tabs" aria-label="Primary">
+          <button className={`tab ${tab === 'expenses' ? 'active' : ''}`} onClick={() => setTab('expenses')}>Expenses</button>
+          <button className={`tab ${tab === 'analytics' ? 'active' : ''}`} onClick={() => setTab('analytics')}>Analytics</button>
+          <button className={`tab ${tab === 'categories' ? 'active' : ''}`} onClick={() => setTab('categories')}>Categories</button>
+        </nav>
+        <button className="btn icon" aria-label="Toggle theme" onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}>
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
+        <button className="btn primary" onClick={() => setFormFor('new')}>＋ Add Expense</button>
+      </header>
 
       <main className="main">
         {error && <div className="alert">{error}</div>}
